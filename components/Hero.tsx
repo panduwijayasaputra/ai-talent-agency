@@ -36,6 +36,7 @@ function HeroPanel({
   priority?: boolean;
   onOpen: (t: Talent) => void;
   onActivate?: () => void;
+  className?: string;
 }) {
   const { d, lang } = useI18n();
   const tagline = lang === "id" ? talent.tagline_id : talent.tagline_en;
@@ -44,11 +45,10 @@ function HeroPanel({
     <article
       onMouseEnter={onActivate}
       onFocus={onActivate}
-      className={`group relative animate-wipe-up overflow-hidden bg-panel ${
-        collapsible
+      className={`group relative animate-wipe-up overflow-hidden bg-panel ${collapsible
           ? "min-w-0 basis-0 transition-[flex-grow] duration-500 ease-out"
           : ""
-      } ${className}`}
+        } ${className}`}
       style={{
         ...delay(at),
         ...(collapsible ? { flexGrow: active ? 2.3 : 1 } : {}),
@@ -66,9 +66,8 @@ function HeroPanel({
         style={delay(at)}
       />
       <span
-        className={`eyebrow absolute left-3 top-3 bg-paper/85 px-2 py-1 text-[9px] text-ink/80 backdrop-blur-sm transition-opacity duration-300 ${
-          active ? "opacity-100" : "opacity-0"
-        }`}
+        className={`eyebrow absolute left-3 top-3 bg-paper/85 px-2 py-1 text-[9px] text-ink/80 backdrop-blur-sm transition-opacity duration-300 ${active ? "opacity-100" : "opacity-0"
+          }`}
       >
         {d.roster.virtualPersona}
       </span>
@@ -79,9 +78,8 @@ function HeroPanel({
 
       {/* Expanded caption — the "featured card" face */}
       <div
-        className={`absolute inset-x-0 bottom-0 p-5 transition-opacity duration-300 ${
-          active ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
+        className={`absolute inset-x-0 bottom-0 p-5 transition-opacity duration-300 ${active ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
       >
         <h3 className="font-display text-2xl font-medium tracking-tight md:text-3xl">
           {talent.name}
@@ -98,9 +96,8 @@ function HeroPanel({
       {collapsible && (
         <span
           aria-hidden="true"
-          className={`absolute inset-x-0 bottom-5 flex justify-center transition-opacity duration-300 ${
-            active ? "opacity-0" : "opacity-100"
-          }`}
+          className={`absolute inset-x-0 bottom-5 flex justify-center transition-opacity duration-300 ${active ? "opacity-0" : "opacity-100"
+            }`}
         >
           <span className="rotate-180 font-display text-xl font-medium tracking-tight text-coral-deep [writing-mode:vertical-rl]">
             {talent.name}
