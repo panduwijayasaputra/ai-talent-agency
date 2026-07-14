@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette — dark cinematic agency book (refs/valeri-models.webp,
+     refs/la-angels.webp; user-directed override of the spec §5 near-black
+     ban). Token NAMES are kept so components don't churn, but the values
+     inverted: paper is now the near-black canvas, ink the warm off-white.
+     coral = bright red for LARGE/decorative type only (3.6:1 on paper);
+     coral-deep = LIGHT red, the AA-safe choice for small text on dark. */
+  --color-paper: #131013;
+  --color-ink: #f2ece4;
+  --color-coral: #e8362b;
+  --color-sand: #4d4144;
+  --color-forest: #231317;
+  --color-cream: #f3ecdf;
+  --color-coral-deep: #ff7a6b;
+  /* Elevated card surface (comp cards, forms, pricing) */
+  --color-panel: #1e181a;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-spin-slow: spin 24s linear infinite;
+  /* Hero choreography — masked headline lines rise, portrait panels wipe
+     open, images settle from a slow zoom (the page's one orchestrated
+     motion moment). `settle` fills backwards only so the hover transition
+     on .portrait-img regains control once it finishes. */
+  --animate-rise: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-wipe-up: wipe-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-settle: settle 2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-marquee: marquee 36s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px) rotate(var(--card-tilt, 0deg));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotate(var(--card-tilt, 0deg));
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(112%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes wipe-up {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes settle {
+    from {
+      transform: scale(1.14);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  /* Velari-style red washes bleeding in from the top corners */
+  background:
+    radial-gradient(
+      1100px 620px at 88% -12%,
+      rgba(214, 38, 29, 0.26),
+      transparent 62%
+    ),
+    radial-gradient(
+      820px 480px at -8% 4%,
+      rgba(214, 38, 29, 0.14),
+      transparent 58%
+    ),
+    var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-coral);
+  color: var(--color-ink);
+}
+
+/* Buttons — plain CSS on purpose (an @apply block here was silently dropped
+   by the Tailwind v4 + Turbopack pipeline). Every button names its action. */
+.btn-primary,
+.btn-outline,
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  /* Sharp rectangles per the Velari / LA Angels refs */
+  border-radius: 2px;
+  padding: 0.8rem 1.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+.btn-primary {
+  /* Darker than --color-coral: off-white 14px text needs 4.5:1 (AA),
+     which the bright display red can't give */
+  background: #c9241a;
+  color: var(--color-ink);
+}
+.btn-primary:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn-outline {
+  border: 1px solid color-mix(in srgb, var(--color-ink) 28%, transparent);
+  color: var(--color-ink);
+}
+.btn-outline:hover {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn-outline-light {
+  border: 1px solid color-mix(in srgb, var(--color-cream) 40%, transparent);
+  color: var(--color-cream);
+}
+.btn-outline-light:hover {
+  background: var(--color-cream);
+  color: var(--color-forest);
+}
+
+/* Tracked-caps utility label — the editorial "eyebrow" voice */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Visible keyboard focus everywhere (WCAG) — light red reads on dark */
+:focus-visible {
+  outline: 2px solid var(--color-coral-deep);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Moody monochrome treatment (LA Angels ref) — color lifts on hover */
+.portrait-img {
+  filter: grayscale(1) contrast(1.06) brightness(0.88);
+  transition:
+    filter 0.6s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .portrait-img,
+.group:focus-within .portrait-img {
+  filter: none;
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
